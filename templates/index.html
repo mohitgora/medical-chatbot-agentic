@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080d15">
+
+    <meta name="description"
+          content="SochAI - AI-powered medical education assistant.">
+
+    <title>SochAI | Intelligent Healthcare Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header>
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24"
+                         width="30" height="30"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 18V5"/>
+                        <path d="M12 5a3 3 0 0 0-6 0
+                                 4 4 0 0 0-2 7
+                                 4 4 0 0 0 2 7
+                                 3 3 0 0 0 6-1"/>
+                        <path d="M12 5a3 3 0 0 1 6 0
+                                 4 4 0 0 1 2 7
+                                 4 4 0 0 1-2 7
+                                 3 3 0 0 1-6-1"/>
+                        <path d="M6 9h3M15 9h3M7 15h2M15 15h2"/>
+
+                    </svg>
+                </div>
+
+                <div class="brand-info">
+                    <h1>Soch<span>AI</span></h1>
+                    <p>Intelligent Healthcare Assistant</p>
+                </div>
+
+            </div>
+
+            <span id="status" role="status">
+                Checking...
+            </span>
+        </header>
+
+        <!-- Medical disclaimer -->
+        <div class="notice">
+            <span>⚠</span>
+            <p>
+                For educational purposes only.
+                Not a medical diagnosis or a substitute for professional care.
+                For emergencies, contact emergency services.
+            </p>
+        </div>
+
+        <!-- Chat section -->
+        <section id="messages"
+                 role="log"
+                 aria-live="polite"
+                 aria-label="Chat conversation">
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-icon">
+                    <svg viewBox="0 0 24 24"
+                         width="38" height="38"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.6"
+                         stroke-linecap="round">
+
+                        <rect x="3" y="3"
+                              width="18" height="18" rx="5"/>
+
+                        <path d="M12 7v10M7 12h10"/>
+
+                    </svg>
+                </div>
+
+                <h2>How can I help you today?</h2>
+
+                <p>
+                    Your AI-powered companion for medical knowledge,
+                    health education and intelligent research.
+                </p>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <span class="feature-icon">📚</span>
+                        <h3>Medical Knowledge</h3>
+                        <p>Explore medical information</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🌐</span>
+                        <h3>Web Research</h3>
+                        <p>Find relevant online sources</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🖼</span>
+                        <h3>Image Assistance</h3>
+                        <p>Explore visible image features</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🎙</span>
+                        <h3>Voice Support</h3>
+                        <p>Speak and listen naturally</p>
+                    </div>
+
+                </div>
+
+                <p class="privacy-note">
+                    Please avoid sharing personally identifying
+                    or confidential medical information.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Image preview -->
+        <div id="preview" hidden>
+
+            <img id="thumbnail" alt="Selected image">
+
+            <button id="remove" type="button">
+                Remove image ×
+            </button>
+
+        </div>
+
+        <!-- Camera -->
+        <video id="video"
+               autoplay
+               playsinline
+               muted
+               hidden>
+        </video>
+
+        <div id="cameraActions" hidden>
+
+            <button id="snap" type="button">
+                Capture Image
+            </button>
+
+            <button id="closeCamera" type="button">
+                Close Camera
+            </button>
+
+        </div>
+
+        <canvas id="canvas" hidden></canvas>
+
+        <!-- Chat input -->
+        <form id="chatForm">
+
+            <textarea id="message"
+                      placeholder="Ask a medical question..."
+                      aria-label="Medical question"
+                      rows="2"
+                      maxlength="4000"
+                      required></textarea>
+
+            <div class="toolbar">
+
+                <label class="action image-action"
+                       title="Upload image">
+
+                    <svg viewBox="0 0 24 24"
+                         width="18" height="18"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="3" y="3"
+                              width="18" height="18" rx="3"/>
+
+                        <circle cx="8" cy="8" r="1.5"/>
+
+                        <path d="m3 17 6-6 4 4 3-3 5 5"/>
+
+                    </svg>
+
+                    Image
+
+                    <input id="image"
+                           type="file"
+                           accept="image/png,image/jpeg,image/webp"
+                           aria-label="Upload image">
+
+                </label>
+
+                <button id="camera"
+                        class="action"
+                        type="button">
+
+                    <svg viewBox="0 0 24 24"
+                         width="18" height="18"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <path d="M3 7h4l2-3h6l2 3h4v13H3z"/>
+                        <circle cx="12" cy="13" r="4"/>
+
+                    </svg>
+
+                    Camera
+
+                </button>
+
+                <button id="mic"
+                        class="action"
+                        type="button">
+
+                    <svg viewBox="0 0 24 24"
+                         width="18" height="18"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="9" y="2"
+                              width="6" height="13" rx="3"/>
+
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2
+                                 M12 19v3M8 22h8"/>
+
+                    </svg>
+
+                    <span id="micLabel">Voice</span>
+
+                </button>
+
+                <button id="listen"
+                        class="action"
+                        type="button">
+
+                    <svg viewBox="0 0 24 24"
+                         width="18" height="18"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <path d="M3 9v6h4l5 4V5L7 9z"/>
+                        <path d="M16 8a6 6 0 0 1 0 8
+                                 M19 5a10 10 0 0 1 0 14"/>
+
+                    </svg>
+
+                    Read Answer
+
+                </button>
+
+                <button id="send" type="submit">
+
+                    <span>Send</span>
+
+                    <svg viewBox="0 0 24 24"
+                         width="18" height="18"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2">
+
+                        <path d="m22 2-7 20-4-9-9-4 20-7z"/>
+                        <path d="M22 2 11 13"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- API authentication -->
+        <details>
+
+            <summary>⚙ API Access Settings</summary>
+
+            <p class="settings-description">
+                Enter your API access token if authentication
+                is enabled on the server.
+            </p>
+
+            <input id="token"
+                   type="password"
+                   placeholder="Enter API access token"
+                   aria-label="API access token"
+                   autocomplete="off"
+                   spellcheck="false">
+
+        </details>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+
+            <div class="tech-stack">
+                Powered by Gemini · LangGraph · Pinecone · Tavily
+            </div>
+
+            <p>SochAI — Think Better. Understand Better.</p>
+
+        </footer>
+
+    </main>
+
+    <script src="/static/app.js" defer></script>
+
+</body>
+</html>
